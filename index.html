@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>오늘의 기분 기록장</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <h1>오늘의 기분 기록장</h1>
+        <nav class="tabs" id="tabs">
+          <button class="tab-btn active" data-view="today">오늘 기록</button>
+          <button class="tab-btn" data-view="records">나의 기록</button>
+          <button class="tab-btn" data-view="stats">감정 통계</button>
+          <button class="tab-btn" data-view="calendar">감정 캘린더</button>
+        </nav>
+      </header>
+
+      <main class="app-main">
+        <!-- 오늘 기록 -->
+        <section id="view-today" class="view active">
+          <p class="today-date" id="today-date"></p>
+
+          <div class="question-card">
+            <span class="question-icon">💭</span>
+            <p id="today-question"></p>
+          </div>
+
+          <section class="card">
+            <h2 class="question">오늘 기분은 어땠나요?</h2>
+
+            <div class="mood-buttons" id="mood-buttons">
+              <button class="mood-btn" data-mood="행복" data-emoji="😊">
+                <span class="emoji">😊</span>
+                <span class="label">행복</span>
+              </button>
+              <button class="mood-btn" data-mood="좋음" data-emoji="🙂">
+                <span class="emoji">🙂</span>
+                <span class="label">좋음</span>
+              </button>
+              <button class="mood-btn" data-mood="보통" data-emoji="😐">
+                <span class="emoji">😐</span>
+                <span class="label">보통</span>
+              </button>
+              <button class="mood-btn" data-mood="우울" data-emoji="😔">
+                <span class="emoji">😔</span>
+                <span class="label">우울</span>
+              </button>
+              <button class="mood-btn" data-mood="힘듦" data-emoji="😣">
+                <span class="emoji">😣</span>
+                <span class="label">힘듦</span>
+              </button>
+            </div>
+
+            <p class="mood-phrase" id="mood-phrase"></p>
+
+            <div class="field">
+              <label for="memo">오늘 있었던 일</label>
+              <textarea
+                id="memo"
+                rows="4"
+                placeholder="오늘 있었던 일을 적어보세요..."
+              ></textarea>
+            </div>
+
+            <div class="field">
+              <label for="comment">오늘의 한마디</label>
+              <input
+                type="text"
+                id="comment"
+                placeholder="오늘을 한마디로 표현한다면?"
+              />
+            </div>
+
+            <div class="field">
+              <label for="self-message">오늘 나에게 해주고 싶은 말</label>
+              <textarea
+                id="self-message"
+                rows="2"
+                placeholder="스스로에게 한마디 건네볼까요?"
+              ></textarea>
+            </div>
+
+            <div class="field">
+              <label>오늘의 만족도</label>
+              <div class="satisfaction" id="satisfaction">
+                <button class="star-btn" data-score="1">★</button>
+                <button class="star-btn" data-score="2">★</button>
+                <button class="star-btn" data-score="3">★</button>
+                <button class="star-btn" data-score="4">★</button>
+                <button class="star-btn" data-score="5">★</button>
+              </div>
+              <p class="satisfaction-label" id="satisfaction-label">
+                만족도를 선택해주세요
+              </p>
+            </div>
+
+            <button id="save-btn" class="save-btn">기록하기</button>
+          </section>
+        </section>
+
+        <!-- 나의 기록 -->
+        <section id="view-records" class="view">
+          <h2 class="view-title">나의 기록</h2>
+          <div id="records-list" class="records-list"></div>
+        </section>
+
+        <!-- 감정 통계 -->
+        <section id="view-stats" class="view">
+          <h2 class="view-title">감정 통계</h2>
+          <div class="card" id="stats-summary"></div>
+          <div class="card">
+            <h3 class="card-subtitle">감정 비율</h3>
+            <div id="stats-bars" class="stats-bars"></div>
+          </div>
+          <div class="card">
+            <h3 class="card-subtitle">최근 7일 기분 변화</h3>
+            <div id="week-trend" class="week-trend"></div>
+          </div>
+        </section>
+
+        <!-- 감정 캘린더 -->
+        <section id="view-calendar" class="view">
+          <h2 class="view-title">감정 캘린더</h2>
+          <div class="card">
+            <div class="calendar-header">
+              <button id="cal-prev" class="cal-nav-btn">‹</button>
+              <span id="cal-month-label" class="cal-month-label"></span>
+              <button id="cal-next" class="cal-nav-btn">›</button>
+            </div>
+            <div class="calendar-weekdays">
+              <span>일</span><span>월</span><span>화</span><span>수</span
+              ><span>목</span><span>금</span><span>토</span>
+            </div>
+            <div class="calendar-grid" id="calendar-grid"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="modal-overlay" class="modal-overlay">
+      <div class="modal">
+        <button id="modal-close" class="modal-close">✕</button>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="index.js"></script>
+  </body>
+</html>
